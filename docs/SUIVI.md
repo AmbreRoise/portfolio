@@ -10,7 +10,7 @@
 
 ## Fait
 - Site complet : accueil, projets (liste et fiches), compétences, parcours, hors du code, contact, page 404.
-- Pipeline GitHub Actions (`pipeline.yml`) : audit, types, tests et build sur toutes les branches ; mise en ligne depuis `main` seulement. Travail sur `develop`. Pas encore exécutée sur GitHub.
+- Pipeline GitHub Actions (`pipeline.yml`) : audit, types, tests, build, liens et Lighthouse (90 minimum) sur toutes les branches ; mise en ligne depuis `main` seulement. Travail sur `develop`. Pas encore exécutée sur GitHub. Dependabot configuré, actif une fois sur `main`.
 - Lighthouse en local, build du 24/12/2026 : performances 95 à 100, accessibilité, bonnes pratiques et SEO à 100, en mobile et sur ordinateur. À refaire avec PageSpeed une fois en ligne.
 
 ## Provisoire, à relire par Elora
@@ -32,4 +32,4 @@
 
 ## Points d'attention
 - Le dépôt GitHub semble privé. GitHub Pages gratuit exige un dépôt public. L'historique Git contient une ancienne version de `CLAUDE.md` avec le nom de l'application interne de Siemens : à traiter **avant** de rendre le dépôt public.
-- `package.json` impose à svgo des versions corrigées de css-select et css-what (`overrides`), car svgo 4.1.0 demande des versions vulnérables. À retirer quand svgo sera à jour. Ne pas lancer `npm audit fix --force`, qui peut faire régresser Astro.
+- `package.json` impose à svgo des versions corrigées de css-select et css-what (`overrides`), car svgo 4.1.0 demande des versions vulnérables. Même chose pour glob dans linkinator. À retirer quand svgo et linkinator seront à jour. Ne pas lancer `npm audit fix --force`, qui peut faire régresser Astro.

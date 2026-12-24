@@ -1,0 +1,32 @@
+# Propose les mises à jour chaque lundi, sous forme de pull requests vers develop.
+# GitHub lit ce fichier sur la branche par défaut (main).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly
+      day: monday
+      time: '08:00'
+      timezone: Europe/Paris
+    # Une seule pull request pour les mises à jour mineures, une par version majeure.
+    groups:
+      mineures:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: chore
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly
+      day: monday
+      time: '08:00'
+      timezone: Europe/Paris
+    groups:
+      actions:
+        patterns: ['*']
+    commit-message:
+      prefix: ci

@@ -67,7 +67,21 @@ Liste tenue à jour dans [docs/SUIVI.md](docs/SUIVI.md).
 - Noms de fichiers, variables et commentaires en français.
 - Liens internes toujours via `lien()` ([src/lib/liens.ts](src/lib/liens.ts)) : le site vit sous `/portfolio/`.
 - Information manquante : `<ACompleter>`, visible avec `npm run dev`, absente du site en ligne.
-- Avant de conclure un changement : `npm run check`, `npm run build`, contrôle à 320, 390, 820 et 1440 px, puis Lighthouse.
+- Avant de conclure un changement : `npm run check`, `npm test`, `npm run build`, `npm run liens`, contrôle à 320, 390, 820 et 1440 px, puis `npm run lighthouse`.
+
+## Branches et pipeline
+- Travail sur `develop`. Fusionner dans `main` met le site en ligne : jamais sans demande d'Elora.
+- [pipeline.yml](.github/workflows/pipeline.yml), à chaque envoi sur toutes les branches : audit, types, tests, build, liens, Lighthouse (90 minimum partout). Mise en ligne depuis `main` seulement, si tout réussit.
+- [dependabot.yml](.github/dependabot.yml) : mises à jour chaque lundi, en pull requests vers `develop`. Actif une fois sur `main`.
+
+À faire par Claude, sans qu'Elora ait à le demander :
+- **Nouvelle page ou nouvelle fiche de projet publiée** (`provisoire` retiré, Níðhöggr compris) : ajouter son adresse dans [lighthouserc.mobile.cjs](lighthouserc.mobile.cjs). La configuration « ordinateur » reprend la même liste.
+- **Page supprimée ou renommée** : corriger cette même liste.
+- **Nouvelle logique dans `src/lib/` ou nouvelles données dans `src/data/`** : ajouter ou adapter les tests dans `tests/`.
+- **Commits ou semaines d'Audit Royal modifiés** : changer à la fois `audit-royal.md` et `rythme` dans `src/data/site.ts`, un test les compare.
+- **Lien externe ajouté** : la page doit être publique. Un dépôt privé répond 404 et bloque la pipeline.
+- **Audit en échec** : `npm audit fix`, jamais `--force`. Si le correctif existe mais n'est pas demandé par le paquet parent, utiliser `overrides` dans `package.json`, et retirer ceux devenus inutiles.
+- **Pipeline modifiée** : mettre à jour cette section, le README et SUIVI.md.
 
 ## Consignes de travail pour Claude
 - Me répondre en français, de façon concise et directe.
@@ -78,4 +92,3 @@ Liste tenue à jour dans [docs/SUIVI.md](docs/SUIVI.md).
 - Ne jamais supprimer ni modifier les maquettes archivées dans Figma. Commits et publication : seulement à sa demande.
 - Design : fidèle à B4 (univers F1, circuit, animations), bien dosé, des éléments visuels plutôt que des blocs de texte.
 - Après chaque changement important, vérifier le responsive, l'accessibilité, le SEO, les performances et l'orthographe.
-- Travail sur develop, fusionner dans main met en ligne, à ne pas faire moi-même

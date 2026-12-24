@@ -64,15 +64,65 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist
+          retention-days: 1
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with:
           path: dist
 
+  liens:
+    name: Liens cassés
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist
+      - run: npm run liens
+
+  lighthouse:
+    name: Lighthouse (${{ matrix.appareil }})
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        appareil: [mobile, ordinateur]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist
+      - run: npm run lighthouse:${{ matrix.appareil }}
+      # Rapports détaillés, à télécharger depuis la page de l'exécution
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: lighthouse-${{ matrix.appareil }}
+          path: rapports-lighthouse/${{ matrix.appareil }}
+          retention-days: 14
+
   deploy:
     name: Mise en ligne
     if: github.ref == 'refs/heads/main'
-    needs: [audit, types, tests, build]
+    needs: [audit, types, tests, build, liens, lighthouse]
     runs-on: ubuntu-latest
     permissions:
       pages: write

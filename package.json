@@ -12,7 +12,11 @@
     "build": "astro build",
     "preview": "astro preview",
     "test": "vitest run",
-    "audit": "npm audit --audit-level=high"
+    "audit": "npm audit --audit-level=high",
+    "liens": "node scripts/liens.mjs",
+    "lighthouse": "npm run lighthouse:mobile && npm run lighthouse:ordinateur",
+    "lighthouse:mobile": "lhci autorun --config=lighthouserc.mobile.cjs",
+    "lighthouse:ordinateur": "lhci autorun --config=lighthouserc.ordinateur.cjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
@@ -22,6 +26,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@lhci/cli": "^0.18.0",
+    "linkinator": "^8.1.0",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   },
@@ -29,6 +35,9 @@
     "svgo": {
       "css-select": "^7.0.0",
       "css-what": "^8.1.0"
+    },
+    "linkinator": {
+      "glob": "^15.0.10"
     }
   }
 }

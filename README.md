@@ -9,6 +9,8 @@ npm run check    # vérifie les types et le contenu
 npm test         # lance les tests unitaires
 npm run audit    # cherche les failles connues dans les dépendances
 npm run build    # construit le site dans dist/
+npm run liens    # vérifie les liens du site construit
+npm run lighthouse  # mesure le site construit (plusieurs minutes, Chrome nécessaire)
 npm run preview  # affiche le site construit
 ```
 
@@ -41,7 +43,16 @@ docs/             suivi du projet et choix de design
 
 Le travail se fait sur `develop`. Fusionner `develop` dans `main` met le site en ligne.
 
-À chaque envoi, sur toutes les branches, `.github/workflows/pipeline.yml` lance quatre contrôles : audit des dépendances, types et contenu, tests unitaires, build. Sur `main`, le site est publié seulement si les quatre réussissent.
+À chaque envoi, sur toutes les branches, `.github/workflows/pipeline.yml` lance ces contrôles :
+
+- audit des dépendances ;
+- types et contenu ;
+- tests unitaires ;
+- build ;
+- liens cassés, internes et externes ;
+- Lighthouse, sur mobile et sur ordinateur : au moins 90 dans chaque catégorie. Les rapports se téléchargent depuis la page de l'exécution, dans GitHub.
+
+Sur `main`, le site est publié seulement si tous réussissent. Une nouvelle page s'ajoute à la liste de `lighthouserc.mobile.cjs`.
 
 ```bash
 git switch main
@@ -51,5 +62,7 @@ git switch develop
 ```
 
 L'audit bloque à partir du niveau « high ». Il peut donc échouer sans changement de code, quand une nouvelle faille est annoncée : lancer `npm audit` pour la voir, puis `npm audit fix` (sans `--force`).
+
+Chaque lundi, Dependabot propose les mises à jour des dépendances sous forme de pull requests vers `develop` (`.github/dependabot.yml`). Si la pipeline est verte, on peut fusionner. Il démarre quand ce fichier est sur `main`.
 
 À activer une fois : dépôt GitHub, *Settings*, *Pages*, *Source : GitHub Actions*. Adresse prévue : https://ambreroise.github.io/portfolio/
