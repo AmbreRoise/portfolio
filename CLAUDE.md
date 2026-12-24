@@ -78,3 +78,4 @@ Liste tenue à jour dans [docs/SUIVI.md](docs/SUIVI.md).
 - Ne jamais supprimer ni modifier les maquettes archivées dans Figma. Commits et publication : seulement à sa demande.
 - Design : fidèle à B4 (univers F1, circuit, animations), bien dosé, des éléments visuels plutôt que des blocs de texte.
 - Après chaque changement important, vérifier le responsive, l'accessibilité, le SEO, les performances et l'orthographe.
+- Travail sur develop, fusionner dans main met en ligne, à ne pas faire moi-même
