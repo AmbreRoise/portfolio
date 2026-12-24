@@ -1,0 +1,19 @@
+---
+const jours = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven'];
+---
+<div class="semaine">
+  <p class="cache">Du lundi au mercredi chez Siemens, à Haguenau. Le jeudi et le vendredi à l’IUT, à Illkirch.</p>
+  <div class="jours" aria-hidden="true">
+    {jours.map((j, i) => <span class:list={['jour', i > 2 && 'iut']}>{j}</span>)}
+    <span class="lieu" style="grid-column: 1 / 4">Siemens, Haguenau</span>
+    <span class="lieu" style="grid-column: 4 / 6">IUT, Illkirch</span>
+  </div>
+</div>
+
+<style>
+  .jours { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .jour { height: 92px; display: grid; place-items: center; background: var(--rouge); color: #fff; font: 700 1.875rem var(--titre); }
+  .iut { background: var(--encre); }
+  .lieu { padding-top: 6px; font-weight: 600; font-size: 1.06rem; }
+  @media (max-width: 760px) { .jour { height: 60px; font-size: 1.44rem; } }
+</style>

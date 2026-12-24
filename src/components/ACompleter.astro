@@ -1,0 +1,9 @@
+---
+// Note de travail : visible avec `npm run dev`, absente du site en ligne.
+const visible = import.meta.env.DEV;
+---
+{visible && <p class="note"><slot /></p>}
+
+<style>
+  .note { width: fit-content; max-width: 100%; border: 1.5px dashed currentColor; padding: 7px 11px; font: 600 1rem/1.35 var(--texte); }
+</style>

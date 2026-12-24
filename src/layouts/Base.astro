@@ -1,0 +1,72 @@
+---
+import '../styles/global.css';
+import condensed from '@fontsource/barlow-condensed/files/barlow-condensed-latin-900-normal.woff2?url';
+import barlow from '@fontsource/barlow/files/barlow-latin-400-normal.woff2?url';
+import Colonne from '../components/Colonne.astro';
+import { site } from '../data/site';
+import { lien } from '../lib/liens';
+
+interface Props {
+  titre?: string;
+  description?: string;
+  /** Chemin de l'onglet actif, tel qu'écrit dans data/site.ts */
+  onglet?: string;
+  indexer?: boolean;
+}
+const { titre, description = site.description, onglet, indexer = true } = Astro.props;
+const titreComplet = titre ? `${titre} | ${site.nom}` : `${site.nom}, développeuse en alternance`;
+const url = new URL(Astro.url.pathname, Astro.site);
+const partage = new URL(lien('partage.jpg'), Astro.site);
+const personne = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.nom,
+  jobTitle: site.statut,
+  url: new URL(lien(), Astro.site).href,
+  email: `mailto:${site.mail}`,
+  sameAs: [site.github, site.linkedin].filter(Boolean),
+  worksFor: { '@type': 'Organization', name: 'Siemens' },
+};
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titreComplet}</title>
+    <meta name="description" content={description} />
+    {!indexer && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/svg+xml" href={lien('favicon.svg')} />
+    <link rel="preload" as="font" type="font/woff2" href={condensed} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={barlow} crossorigin />
+    <meta name="theme-color" content="#1f2326" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content={titreComplet} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={partage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <noscript><style is:inline>[data-panneau][hidden] { display: block !important; }</style></noscript>
+    {!onglet && indexer && <script is:inline type="application/ld+json" set:html={JSON.stringify(personne)} />}
+  </head>
+  <body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <Colonne onglet={onglet} />
+    <main id="contenu" tabindex="-1"><slot /></main>
+  </body>
+</html>
+
+<style>
+  body { display: grid; grid-template-columns: var(--colonne) minmax(0, 1fr); min-height: 100vh; }
+  main { padding: 60px var(--marge); outline: 0; }
+  main > :global(*) { max-width: 1800px; }
+  .evitement { position: fixed; left: 12px; top: -80px; z-index: 10; background: var(--jaune); color: var(--encre); padding: 12px 18px; font-weight: 600; }
+  .evitement:focus { top: 12px; }
+  @media (max-width: 1100px) { body { --colonne: 236px; --marge: 40px; } }
+  @media (max-width: 760px) {
+    body { display: block; --marge: 20px; }
+    main { padding: 32px var(--marge) 56px; }
+  }
+</style>

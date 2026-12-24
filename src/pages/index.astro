@@ -1,0 +1,67 @@
+---
+import { Picture } from 'astro:assets';
+import { formats } from '../lib/images';
+import Base from '../layouts/Base.astro';
+import Semaine from '../components/Semaine.astro';
+import Rythme from '../components/Rythme.astro';
+import monoplace from '../assets/photos/monoplace.jpg';
+import { objectif, site } from '../data/site';
+import { lien } from '../lib/liens';
+---
+<Base onglet="">
+  <section class="hero">
+    <Picture src={monoplace} alt="" formats={formats} widths={[640, 960, 1280, 1536]} sizes="(max-width: 760px) 170vw, calc(100vw - 280px)" quality="mid" loading="eager" fetchpriority="high" decoding="sync" />
+    <div class="texte">
+      <h1>{site.nom.split(' ').map((m) => <span>{m} </span>)}</h1>
+      <p>{site.accroche}</p>
+    </div>
+  </section>
+
+  <div class="bord">
+    <section><h2>Ma semaine</h2><Semaine /></section>
+    <section><h2>Mon rythme sur Audit Royal</h2><Rythme /></section>
+  </div>
+
+  <section class="cap">
+    <h2>{objectif.titre}</h2>
+    <p class="intro">{objectif.texte}</p>
+    <ul>
+      {objectif.etapes.map((e) => (
+        <li><h3>{e.titre}</h3><p>{e.texte}</p><a class="lien" href={lien(e.chemin)}>{e.lien}</a></li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; max-width: none; margin: -60px calc(var(--marge) * -1) 0; height: clamp(430px, 62vh, 640px); overflow: hidden; background: #111; color: #fff; }
+  .hero :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: approche 1.2s ease-out; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 12 13 / .88), rgb(10 12 13 / 0) 72%); }
+  .texte { position: absolute; z-index: 1; left: var(--marge); bottom: 48px; }
+  h1 { font-size: clamp(5.4rem, 12vw, 10.75rem); line-height: .82; letter-spacing: -.01em; animation: devoile .7s ease-out; }
+  h1 span { display: block; }
+  .texte p { margin-top: 22px; font-size: 1.375rem; }
+  .bord { display: grid; grid-template-columns: 1.15fr 1fr; gap: 80px; padding-top: 48px; }
+  .bord h2 { margin-bottom: 20px; }
+  .cap { margin-top: 72px; padding-top: 40px; border-top: 6px solid var(--rouge); }
+  .cap > h2 { font-weight: 900; font-size: clamp(3.4rem, 6.2vw, 4.75rem); line-height: .92; }
+  .intro { margin: 18px 0 40px; font-size: 1.375rem; }
+  .cap ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; }
+  .cap h3 { font-size: 2.125rem; line-height: 1; }
+  .cap li { display: flex; flex-direction: column; align-items: start; }
+  .cap li p { margin: 10px 0 18px; }
+  .cap li a { margin-top: auto; }
+  @keyframes approche { from { transform: scale(1.12); } }
+  @keyframes devoile { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -10% -10% 0); } }
+  @media (max-width: 1100px) { .bord { gap: 44px; } .cap ul { gap: 28px; } }
+  @media (max-width: 960px) { .bord, .cap ul { grid-template-columns: minmax(0, 1fr); gap: 34px; } }
+  @media (max-width: 760px) {
+    .hero { margin-top: -32px; height: 430px; }
+    .texte { bottom: 28px; right: 20px; }
+    h1 { font-size: clamp(4.2rem, 22.6vw, 7rem); }
+    .texte p { font-size: 1.19rem; }
+    .bord { padding-top: 34px; }
+    .cap { margin-top: 52px; }
+    .intro { font-size: 1.19rem; }
+  }
+</style>

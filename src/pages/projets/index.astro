@@ -1,0 +1,79 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import { formats } from '../../lib/images';
+import Base from '../../layouts/Base.astro';
+import { autres } from '../../data/competences';
+import { lien } from '../../lib/liens';
+
+const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
+---
+<Base titre="Projets" onglet="projets/" description="Les projets d’Elora Fouilleul : Audit Royal, un jeu sérieux développé à quatre, et PitWall, un tableau de bord de Formule 1.">
+  <h1>Projets</h1>
+  <div class="page" data-choix>
+    <div class="liste">
+      <ul>
+        {projets.map(({ id, data }, i) => (
+          <li>
+            <button data-id={id} aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`p-${id}`}>
+              <strong>{data.titre}</strong><span>{data.contexte}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p class="discret autres">
+        <b>Aussi sur GitHub</b><br />
+        {autres.map((a, i) => <>{i > 0 && ', '}<a href={a.depot}>{a.titre}</a></>)}
+      </p>
+    </div>
+    <div>
+      {projets.map(({ id, data }, i) => (
+        <article id={`p-${id}`} data-panneau hidden={i > 0} aria-label={data.titre}>
+          {data.image
+            ? <Picture class="visuel" src={data.image} alt={data.imageAlt ?? ''} formats={formats} widths={[480, 800, 1200]} sizes="(max-width: 960px) 100vw, 60vw" loading={i ? 'lazy' : 'eager'} style={`object-position:${data.cadrage}`} />
+            : <div class="visuel attente"><span>Illustration à venir</span></div>}
+          <p class="resume">{data.resume}</p>
+          {!data.provisoire && (
+            <div class="bas">
+              <dl>
+                {data.reperes.map((r) => <div><dt>{r.legende}</dt><dd>{r.valeur}</dd></div>)}
+              </dl>
+              <a class="bouton" href={lien(`projets/${id}/`)}>Voir la fiche<span class="cache"> de {data.titre}</span></a>
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+  </div>
+</Base>
+
+<script>import '../../scripts/choix';</script>
+
+<style>
+  .page { display: grid; grid-template-columns: minmax(240px, 330px) minmax(0, 1fr); gap: 56px; margin-top: 30px; }
+  li + li { margin-top: 10px; }
+  button { display: block; width: 100%; padding: 26px 0 26px 20px; border-left: 6px solid #d3d6d3; transition: border-color .2s, padding .2s; }
+  button:hover { border-color: var(--encre); padding-left: 26px; }
+  button[aria-expanded='true'] { border-color: var(--rouge); padding-left: 20px; }
+  strong { display: block; font: 700 2.375rem/1 var(--titre); }
+  button span { font-size: 1rem; color: var(--gris-texte); }
+  .autres { margin-top: 34px; line-height: 1.75; }
+  .autres a:hover { color: var(--rouge); }
+  article :global(.visuel) { width: 100%; height: clamp(300px, 46vh, 480px); object-fit: cover; animation: balaie .42s ease-out; }
+  .attente { display: grid; place-items: center; border: 2px dashed #7b8286; background: var(--fond-doux); font-weight: 600; }
+  .resume { margin: 22px 0; font-size: 1.31rem; }
+  .bas { display: flex; flex-wrap: wrap; gap: 24px 44px; align-items: end; justify-content: space-between; border-top: 1px solid var(--filet); padding-top: 18px; }
+  dl { display: flex; flex-wrap: wrap; gap: 16px 44px; }
+  dl div { display: flex; flex-direction: column-reverse; }
+  dd { font: 700 2.5rem/1 var(--titre); }
+  dt { font-size: 1rem; color: var(--gris-texte); }
+  @keyframes balaie { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @media (max-width: 1100px) { .page { grid-template-columns: 220px minmax(0, 1fr); gap: 36px; } }
+  @media (max-width: 960px) {
+    .page { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .liste { order: 1; }
+    article :global(.visuel) { height: clamp(220px, 34vh, 400px); }
+    dl { gap: 16px 28px; }
+    dd { font-size: 1.9rem; }
+  }
+</style>

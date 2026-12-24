@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { lien } from '../lib/liens';
+---
+<Base titre="Page introuvable" onglet="404" indexer={false}>
+  <h1>Sortie de piste</h1>
+  <p class="texte">Cette page n’existe pas ou a changé d’adresse.</p>
+  <a class="bouton" href={lien()}>Revenir à l’accueil</a>
+</Base>
+
+<style>.texte { margin: 24px 0 32px; font-size: 1.31rem; }</style>

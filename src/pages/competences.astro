@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import { colonnes, technos } from '../data/competences';
+import { lien } from '../lib/liens';
+---
+<Base titre="Compétences" onglet="competences/" description="Les technologies pratiquées par Elora Fouilleul, projet par projet : C#, ASP.NET, Blazor, React, TypeScript, Java, C.">
+  <h1>Compétences</h1>
+  <table>
+    <caption class="cache">Technologies utilisées dans chaque projet</caption>
+    <thead>
+      <tr>
+        <td></td>
+        {colonnes.map((c, i) => (
+          <th scope="col" data-col={i}>
+            <button aria-pressed={i === 0 ? 'true' : 'false'}><span class="long">{c.titre}</span><span class="court" aria-hidden="true">{i + 1}</span></button>
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {technos.map((t, l) => (
+        <tr>
+          <th scope="row">{t}</th>
+          {colonnes.map((c, i) => (
+            <td data-col={i} class:list={[i === 0 && 'choisi']}>
+              {c.technos[t] && <i class:list={['point', c.technos[t] === 2 && 'plein']} style={`--n:${l + i}`}><span class="cache">{c.technos[t] === 2 ? 'au cœur du projet' : 'aussi utilisé'}</span></i>}
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <div class="pied">
+    <div class="fiches" aria-live="polite">
+      {colonnes.map((c, i) => (
+        <p data-fiche={i} hidden={i > 0}>
+          <strong><span class="court">{i + 1}. </span>{c.titre}</strong> {c.resume}{' '}
+          {c.chemin && <a class="lien" href={lien(c.chemin)}>En savoir plus<span class="cache"> sur {c.titre}</span></a>}
+          {c.depot && <a class="lien" href={c.depot}>Voir le code<span class="cache"> de {c.titre}</span></a>}
+        </p>
+      ))}
+    </div>
+    <p class="legende" aria-hidden="true"><i class="point plein"></i>au cœur du projet <i class="point"></i>aussi utilisé</p>
+  </div>
+</Base>
+
+<script>
+  const table = document.querySelector('table')!;
+  const cellules = table.querySelectorAll<HTMLElement>('[data-col]');
+  const fiches = document.querySelectorAll<HTMLElement>('[data-fiche]');
+  function choisir(n: string) {
+    cellules.forEach((c) => {
+      const oui = c.dataset.col === n;
+      c.classList.toggle('choisi', oui);
+      c.querySelector('button')?.setAttribute('aria-pressed', String(oui));
+    });
+    fiches.forEach((f) => (f.hidden = f.dataset.fiche !== n));
+  }
+  const reagir = (e: Event) => {
+    const c = (e.target as Element).closest<HTMLElement>('[data-col]');
+    if (c) choisir(c.dataset.col!);
+  };
+  // Survol à la souris, appui au doigt, Entrée au clavier
+  table.addEventListener('pointerover', (e) => e.pointerType === 'mouse' && reagir(e));
+  table.addEventListener('click', reagir);
+</script>
+
+<style>
+  table { width: 100%; border-collapse: collapse; margin-top: 18px; table-layout: fixed; }
+  thead td { width: 190px; }
+  th { font: 700 1.625rem var(--titre); text-align: left; }
+  thead th { vertical-align: bottom; padding: 0; }
+  button { width: 100%; min-height: 48px; padding: 12px 4px; font: 700 1.125rem/1.05 var(--titre); text-align: center; border-bottom: 4px solid transparent; }
+  button[aria-pressed='true'] { color: var(--rouge); border-color: var(--rouge); background: var(--fond-doux); }
+  tbody tr { border-top: 1px solid #d3d6d3; height: 46px; }
+  td { text-align: center; cursor: pointer; transition: background .2s; }
+  .choisi { background: var(--fond-doux); }
+  .point { display: inline-block; vertical-align: middle; width: 24px; height: 24px; border-radius: 50%; border: 5px solid var(--encre); position: relative; }
+  .plein { background: var(--encre); }
+  td .point { animation: pose .26s ease-out calc(.15s + var(--n) * .04s) backwards; }
+  .choisi .point { border-color: var(--rouge); }
+  .choisi .plein { background: var(--rouge); }
+  .pied { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 40px; margin-top: 22px; }
+  .fiches { min-height: 3em; flex: 1 1 420px; }
+  .fiches strong { font: 700 1.625rem/1 var(--titre); margin-right: 8px; }
+  .legende { font-size: 1rem; }
+  .legende .point { width: 16px; height: 16px; border-width: 4px; margin: -3px 6px 0 16px; }
+  .court { display: none; }
+  @keyframes pose { from { transform: scale(0); } }
+  @media (max-width: 1200px) { thead td { width: 130px; } th { font-size: 1.3rem; } button { font-size: 1rem; } }
+  /* Peu de place : les projets deviennent des numéros, légendés sous la grille */
+  @media (max-width: 960px) {
+    thead td { width: 98px; }
+    tbody th { font-size: 1.19rem; line-height: 1; }
+    .court { display: inline; }
+    button .long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    button { font-size: 1.3rem; }
+    .point { width: 20px; height: 20px; border-width: 4px; }
+    .fiches { min-height: 6em; }
+    .legende .point:first-child { margin-left: 0; }
+  }
+</style>

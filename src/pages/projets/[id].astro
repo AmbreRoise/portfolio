@@ -1,0 +1,54 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Picture } from 'astro:assets';
+import { formats } from '../../lib/images';
+import Base from '../../layouts/Base.astro';
+import ACompleter from '../../components/ACompleter.astro';
+import { lien } from '../../lib/liens';
+
+export async function getStaticPaths() {
+  const projets = await getCollection('projets', ({ data }) => !data.provisoire);
+  return projets.map((projet) => ({ params: { id: projet.id }, props: { projet } }));
+}
+const { projet } = Astro.props;
+const { data } = projet;
+const { Content } = await render(projet);
+---
+<Base titre={data.titre} onglet="projets/" description={`${data.titre} : ${data.resume} ${data.contexte}.`}>
+  <a class="lien retour" href={lien(`projets/#${projet.id}`)}>Retour aux projets</a>
+  <div class="tete">
+    <h1>{data.titre}</h1>
+    <div>
+      <p>{data.resume}</p>
+      <p class="liens">
+        {data.site && <a class="bouton" href={data.site}>Ouvrir le site</a>}
+        {data.depot && <a class:list={data.site ? 'lien' : 'bouton'} href={data.depot}>Voir le code</a>}
+      </p>
+    </div>
+  </div>
+  {data.image && <Picture class="visuel" src={data.image} alt={data.imageAlt ?? ''} formats={formats} widths={[480, 800, 1200, 1440]} sizes="(max-width: 760px) 100vw, calc(100vw - 424px)" loading="eager" fetchpriority="high" style={`object-position:${data.cadrage}`} />}
+  <div class="colonnes">
+    <section><h2>Ce que j’ai fait</h2><ul>{data.realise.map((x) => <li>{x}</li>)}</ul></section>
+    <section><h2>Ce que j’ai mobilisé</h2><ul>{data.mobilise.map((x) => <li>{x}</li>)}</ul></section>
+    <section>
+      <h2>Ce que cela m’apporte</h2>
+      <Content />
+      {data.aRelire && <ACompleter>À relire : ce texte est une proposition</ACompleter>}
+    </section>
+  </div>
+</Base>
+
+<style>
+  .retour { display: inline-block; margin-bottom: 34px; }
+  .tete { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 60px; align-items: end; margin-bottom: 36px; }
+  h1 { font-size: clamp(4.5rem, 11vw, 9.4rem); line-height: .82; }
+  .liens { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; margin-top: 18px; }
+  :global(.visuel) { width: 100%; height: clamp(230px, 48vh, 500px); object-fit: cover; }
+  .colonnes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; margin-top: 44px; }
+  h2 { margin-bottom: 14px; font-weight: 900; }
+  li { padding: 9px 0; border-top: 1px solid var(--filet); }
+  section :global(p + p) { margin-top: 14px; }
+  @media (max-width: 1200px) { .tete { grid-template-columns: minmax(0, 1fr); gap: 24px; } .colonnes { gap: 28px; } }
+  @media (max-width: 960px) { .colonnes { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) { h1 { font-size: 4.75rem; } }
+</style>

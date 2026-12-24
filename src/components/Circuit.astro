@@ -1,0 +1,78 @@
+---
+import { pages } from '../data/site';
+import { TRACE, position } from '../lib/circuit';
+import { lien } from '../lib/liens';
+
+interface Props { onglet?: string }
+const { onglet } = Astro.props;
+const tour = pages.find((p) => p.chemin === onglet)?.tour ?? 0;
+const [x, y] = position(tour);
+---
+<!-- Doublon visuel du menu : ignoré par les lecteurs d'écran et le clavier -->
+<svg id="circuit" viewBox="-6 0 520 306" aria-hidden="true" data-tour={tour}>
+  <path class="piste" d={TRACE} />
+  <path class="parcouru" d={TRACE} pathLength="1000" stroke-dasharray={`${tour * 1000} 2000`} />
+  {pages.map((p) => {
+    const [cx, cy] = position(p.tour);
+    return (
+      <a href={lien(p.chemin)} tabindex="-1">
+        <circle class="zone" cx={cx} cy={cy} r="30" />
+        <circle class="virage" cx={cx} cy={cy} r="15" />
+      </a>
+    );
+  })}
+  <circle class="repere" cx={x} cy={y} r="21" />
+</svg>
+
+<script is:inline>
+  // Le repère part du virage de la page précédente et roule jusqu'à celui-ci.
+  // Script en ligne : il doit agir avant le premier affichage.
+  (() => {
+    const svg = document.getElementById('circuit');
+    const trace = svg.querySelector('.parcouru');
+    const repere = svg.querySelector('.repere');
+    const but = Number(svg.dataset.tour);
+    const longueur = trace.getTotalLength();
+    const placer = (t) => {
+      const p = trace.getPointAtLength(longueur * t);
+      trace.setAttribute('stroke-dasharray', t * 1000 + ' 2000');
+      repere.setAttribute('cx', p.x);
+      repere.setAttribute('cy', p.y);
+    };
+    let avant = but;
+    try {
+      avant = Number(sessionStorage.getItem('tour') ?? but);
+      sessionStorage.setItem('tour', but);
+    } catch {}
+    // Retour arrière du navigateur : la page ressort du cache, déjà en place
+    addEventListener('pageshow', (e) => {
+      if (e.persisted) try { sessionStorage.setItem('tour', but); } catch {}
+    });
+    if (avant === but || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    placer(avant);
+    const duree = 400 + Math.abs(but - avant) * 1200;
+    let depart;
+    const avancer = (t) => {
+      depart ??= t;
+      const u = Math.min(1, (t - depart) / duree);
+      const e = u < 0.5 ? 2 * u * u : 1 - (2 - 2 * u) ** 2 / 2;
+      placer(avant + (but - avant) * e);
+      if (u < 1) requestAnimationFrame(avancer);
+    };
+    requestAnimationFrame(avancer);
+  })();
+</script>
+
+<style>
+  svg { width: 240px; aspect-ratio: 520 / 306; margin: 38px -6px 34px; }
+  path { fill: none; stroke-width: 16; stroke-linejoin: round; }
+  .piste { stroke: #4a5156; }
+  .parcouru { stroke: var(--rouge); }
+  .virage { fill: var(--papier); stroke: var(--encre); stroke-width: 6; transition: fill .2s; }
+  a:hover .virage { fill: var(--jaune); }
+  .zone { fill: transparent; }
+  .repere { fill: var(--jaune); stroke: var(--encre); stroke-width: 6; pointer-events: none; }
+  @media (max-width: 1100px) and (min-width: 761px) { svg { width: 200px; } }
+  @media (max-height: 760px) and (min-width: 761px) { svg { margin-block: 22px 18px; } }
+  @media (max-width: 760px) { svg { width: auto; height: 158px; margin: 4px auto 0; } }
+</style>

@@ -1,0 +1,67 @@
+/* Identité B4 : anthracite, papier, rouge, jaune. Rouge = actif, jaune = position. */
+@font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url('@fontsource/barlow/files/barlow-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url('@fontsource/barlow/files/barlow-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 600 700; font-display: swap; src: url('@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 900; font-display: swap; src: url('@fontsource/barlow-condensed/files/barlow-condensed-latin-900-normal.woff2') format('woff2'); }
+/* Police de secours aux mêmes proportions : évite le saut de texte au chargement */
+@font-face { font-family: 'Condensed secours'; src: local('Arial Narrow'), local('Arial'); size-adjust: 78%; }
+
+:root {
+  --encre: #1f2326;
+  --papier: #f5f5f3;
+  --rouge: #c8102e;
+  --jaune: #ffc629;
+  --gris-texte: #4c5358;
+  --gris-clair: #c3c8cb;
+  --filet: #c9cdca;
+  --fond-doux: #e9eae7;
+  --titre: 'Barlow Condensed', 'Condensed secours', sans-serif;
+  --texte: Barlow, Arial, sans-serif;
+  --colonne: 280px;
+  --marge: clamp(20px, 5vw, 72px);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { background: var(--papier); color: var(--encre); font: 400 1.125rem/1.5 var(--texte); }
+ul, ol { list-style: none; }
+a { color: inherit; }
+picture { display: block; }
+img, svg { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
+h1, h2, h3 { font-family: var(--titre); text-transform: uppercase; text-wrap: balance; }
+h1 { font-weight: 900; font-size: clamp(3.4rem, 6.2vw, 4.75rem); line-height: .92; }
+h2 { font-weight: 700; font-size: 2.125rem; line-height: 1; }
+:focus-visible { outline: 3px solid var(--jaune); outline-offset: 3px; box-shadow: 0 0 0 3px var(--encre); }
+
+.bouton {
+  display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px;
+  background: var(--rouge); color: #fff; font: 700 1.44rem var(--titre);
+  text-decoration: none; white-space: nowrap; transition: background .2s;
+}
+.bouton:hover { background: var(--encre); }
+.lien { font-weight: 600; text-decoration: underline 3px var(--rouge); text-underline-offset: 6px; }
+.lien:hover { color: var(--rouge); }
+.discret { color: var(--gris-texte); font-size: 1rem; }
+.cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 760px) {
+  h1 { font-size: clamp(2.9rem, 14.6vw, 3.6rem); }
+  h2 { font-size: 1.9rem; }
+}
+
+/* Passage d'une page à l'autre : la colonne reste, seul le contenu change */
+.colonne { view-transition-name: colonne; }
+main { view-transition-name: contenu; }
+::view-transition-group(colonne), ::view-transition-group(contenu), ::view-transition-new(colonne) { animation: none; }
+::view-transition-old(colonne) { display: none; }
+@keyframes sortie { to { opacity: 0; } }
+@keyframes entree { from { opacity: 0; transform: translateX(40px); } }
+::view-transition-old(contenu) { animation: sortie .12s both; }
+::view-transition-new(contenu) { animation: entree .32s ease-out both; }
+
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

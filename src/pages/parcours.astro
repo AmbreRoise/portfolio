@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Frise from '../components/Frise.astro';
+import ACompleter from '../components/ACompleter.astro';
+import { relais } from '../data/parcours';
+---
+<Base titre="Parcours" onglet="parcours/" description="Le parcours d’Elora Fouilleul : BUT Informatique, stage puis alternance chez Siemens à Haguenau, et projet de maîtrise à l’UQAC.">
+  <h1>Parcours</h1>
+  <Frise />
+  <div class="details">
+    {relais.map((r, i) => r.detail && (
+      <section data-relais={i}>
+        <h2>{r.detail.titre}</h2>
+        <p class="dates">{r.dates}</p>
+        <p>{r.detail.texte}</p>
+        {r.detail.aCompleter && <ACompleter>À compléter : {r.detail.aCompleter}</ACompleter>}
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px; margin-top: 56px; }
+  h2 { transition: color .2s; }
+  .designe h2 { color: var(--rouge); }
+  .dates { margin: 8px 0 10px; font-weight: 600; }
+  section { font-size: 1.06rem; }
+  section :global(p:last-child:not(:nth-child(3))) { margin-top: 12px; }
+  @media (max-width: 960px) { .details { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 36px; } }
+</style>

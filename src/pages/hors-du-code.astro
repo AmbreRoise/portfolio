@@ -1,0 +1,47 @@
+---
+import { Picture } from 'astro:assets';
+import { formats } from '../lib/images';
+import Base from '../layouts/Base.astro';
+import ACompleter from '../components/ACompleter.astro';
+import { passions } from '../data/passions';
+---
+<Base titre="Hors du code" onglet="hors-du-code/" description="Ce qui anime Elora Fouilleul en dehors du développement : la poésie, la Formule 1 et le théâtre.">
+  <h1>Hors du code</h1>
+  <div class="page" data-choix>
+    <div class="images">
+      {passions.map((p, i) => (
+        <div id={`img-${i}`} data-panneau hidden={i > 0}>
+          <Picture class="photo" src={p.image} alt={p.alt} formats={formats} widths={[480, 800, 1024]} sizes="(max-width: 960px) 100vw, 55vw" loading={i ? 'lazy' : 'eager'} />
+        </div>
+      ))}
+    </div>
+    <ul>
+      {passions.map((p, i) => (
+        <li>
+          <h2><button aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`img-${i} txt-${i}`}>{p.titre}</button></h2>
+          <div id={`txt-${i}`} data-panneau hidden={i > 0}>
+            {p.texte && <p>{p.texte}</p>}
+            {p.aCompleter && <ACompleter>À compléter : {p.aCompleter}</ACompleter>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
+
+<script>import '../scripts/choix';</script>
+
+<style>
+  .page { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); gap: 64px; margin-top: 30px; }
+  .images :global(.photo) { width: 100%; height: clamp(320px, 64vh, 680px); object-fit: cover; animation: balaie .42s ease-out; }
+  li { border-top: 1px solid var(--filet); }
+  button { width: 100%; padding: 22px 0; font: 700 2.875rem/1 var(--titre); text-transform: uppercase; color: #656d72; transition: color .2s, padding .2s; }
+  button:hover { color: var(--encre); padding-left: 8px; }
+  button[aria-expanded='true'] { color: var(--encre); padding-left: 0; }
+  li > div { padding-bottom: 24px; }
+  @keyframes balaie { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @media (max-width: 960px) {
+    .page { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .images :global(.photo) { height: clamp(250px, 38vh, 420px); }
+  }
+</style>
