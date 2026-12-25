@@ -3,13 +3,13 @@ import { Picture } from 'astro:assets';
 import { formats } from '../lib/images';
 import Base from '../layouts/Base.astro';
 import Semaine from '../components/Semaine.astro';
-import monoplace from '../assets/photos/monoplace.jpg';
+import bureau from '../assets/photos/bureau.jpg';
 import { objectif, site } from '../data/site';
 import { lien } from '../lib/liens';
 ---
 <Base onglet="">
   <section class="hero">
-    <Picture src={monoplace} alt="" formats={formats} widths={[640, 960, 1280, 1536]} sizes="(max-width: 760px) 170vw, calc(100vw - 280px)" quality="mid" loading="eager" fetchpriority="high" decoding="sync" />
+    <Picture src={bureau} alt="" formats={formats} widths={[640, 960, 1280, 1536]} sizes="(max-width: 760px) 170vw, calc(100vw - 280px)" quality="mid" loading="eager" fetchpriority="high" decoding="sync" />
     <div class="texte">
       <h1>{site.nom.split(' ').map((m) => <span>{m} </span>)}</h1>
       <p>{site.accroche}</p>
@@ -52,7 +52,11 @@ import { lien } from '../lib/liens';
   @keyframes approche { from { transform: scale(1.12); } }
   @keyframes devoile { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -10% -10% 0); } }
   @media (max-width: 1100px) { .cap ul { gap: 28px; } }
-  @media (max-width: 960px) { .cap ul { grid-template-columns: minmax(0, 1fr); gap: 34px; } }
+  @media (max-width: 960px) {
+    .cap ul { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+    /* Image recadrée en hauteur : garder l'écran visible */
+    .hero :global(img) { object-position: 80% 50%; }
+  }
   @media (max-width: 760px) {
     .hero { margin-top: -32px; height: 430px; }
     .texte { bottom: 28px; right: 20px; }
