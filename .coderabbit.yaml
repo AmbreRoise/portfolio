@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# Relecture automatique des pull requests par CodeRabbit.
+language: fr-FR
+reviews:
+  profile: chill
+  auto_review:
+    enabled: true
+    drafts: false
+    # main (branche par défaut) est toujours relue ; on ajoute develop.
+    base_branches: ['^develop$']
+  path_instructions:
+    - path: 'src/**'
+      instructions: >-
+        Site Astro statique, TypeScript, CSS sans framework, aucune bibliothèque côté navigateur.
+        Noms de fichiers, variables et commentaires en français.
+        Les liens internes passent par lien() (src/lib/liens.ts), car le site vit sous /portfolio/.
+        Le contenu susceptible d'évoluer va dans src/content ou src/data, pas en dur dans les composants.
+        Vérifier l'accessibilité, le responsive, le référencement et les performances.
+    - path: 'src/{content,data}/**'
+      instructions: Signaler les fautes d'orthographe, de grammaire et de typographie françaises.
