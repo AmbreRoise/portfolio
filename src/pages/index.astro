@@ -3,7 +3,6 @@ import { Picture } from 'astro:assets';
 import { formats } from '../lib/images';
 import Base from '../layouts/Base.astro';
 import Semaine from '../components/Semaine.astro';
-import Rythme from '../components/Rythme.astro';
 import monoplace from '../assets/photos/monoplace.jpg';
 import { objectif, site } from '../data/site';
 import { lien } from '../lib/liens';
@@ -19,7 +18,6 @@ import { lien } from '../lib/liens';
 
   <div class="bord">
     <section><h2>Ma semaine</h2><Semaine /></section>
-    <section><h2>Mon rythme sur Audit Royal</h2><Rythme /></section>
   </div>
 
   <section class="cap">
@@ -41,7 +39,7 @@ import { lien } from '../lib/liens';
   h1 { font-size: clamp(5.4rem, 12vw, 10.75rem); line-height: .82; letter-spacing: -.01em; animation: devoile .7s ease-out; }
   h1 span { display: block; }
   .texte p { margin-top: 22px; font-size: 1.375rem; }
-  .bord { display: grid; grid-template-columns: 1.15fr 1fr; gap: 80px; padding-top: 48px; }
+  .bord { padding-top: 48px; }
   .bord h2 { margin-bottom: 20px; }
   .cap { margin-top: 72px; padding-top: 40px; border-top: 6px solid var(--rouge); }
   .cap > h2 { font-weight: 900; font-size: clamp(3.4rem, 6.2vw, 4.75rem); line-height: .92; }
@@ -53,8 +51,8 @@ import { lien } from '../lib/liens';
   .cap li a { margin-top: auto; }
   @keyframes approche { from { transform: scale(1.12); } }
   @keyframes devoile { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -10% -10% 0); } }
-  @media (max-width: 1100px) { .bord { gap: 44px; } .cap ul { gap: 28px; } }
-  @media (max-width: 960px) { .bord, .cap ul { grid-template-columns: minmax(0, 1fr); gap: 34px; } }
+  @media (max-width: 1100px) { .cap ul { gap: 28px; } }
+  @media (max-width: 960px) { .cap ul { grid-template-columns: minmax(0, 1fr); gap: 34px; } }
   @media (max-width: 760px) {
     .hero { margin-top: -32px; height: 430px; }
     .texte { bottom: 28px; right: 20px; }

@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { colonnes, technos } from '../src/data/competences';
 import { axe, relais } from '../src/data/parcours';
-import { objectif, pages, rythme } from '../src/data/site';
+import { objectif, pages } from '../src/data/site';
 
 const dossierProjets = 'src/content/projets/';
 const fiche = (id: string) => readFileSync(`${dossierProjets}${id}.md`, 'utf8');
@@ -41,13 +41,5 @@ describe('parcours', () => {
     }
     expect(debut < fin).toBe(true);
     expect(debut >= axe.debut && fin <= axe.fin).toBe(true);
-  });
-});
-
-describe('Audit Royal', () => {
-  it('affiche les mêmes chiffres dans la fiche et dans le graphique', () => {
-    const commits = rythme.reduce((total, n) => total + n, 0);
-    expect(fiche('audit-royal')).toContain(`{ valeur: "${commits}", legende: commits }`);
-    expect(fiche('audit-royal')).toContain(`{ valeur: "${rythme.length}", legende: semaines }`);
   });
 });
