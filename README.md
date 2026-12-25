@@ -36,7 +36,6 @@ src/data/         le reste du contenu
 src/lib/          tracé du circuit, liens internes
 src/styles/       couleurs, typographie, transitions
 tests/            tests unitaires (Vitest)
-docs/             suivi du projet et choix de design
 ```
 
 ## Publier
@@ -55,10 +54,7 @@ Le travail se fait sur `develop`. Fusionner `develop` dans `main` met le site en
 Sur `main`, le site est publié seulement si tous réussissent. Une nouvelle page s'ajoute à la liste de `lighthouserc.mobile.cjs`.
 
 ```bash
-git switch main
-git merge develop
-git push             # contrôles, puis mise en ligne
-git switch develop
+git push origin develop:main   # contrôles, puis mise en ligne
 ```
 
 L'audit bloque à partir du niveau « high ». Il peut donc échouer sans changement de code, quand une nouvelle faille est annoncée : lancer `npm audit` pour la voir, puis `npm audit fix` (sans `--force`).

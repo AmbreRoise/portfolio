@@ -48,15 +48,15 @@ export const relais: Relais[] = [
     },
   },
   {
-    titre: 'Maîtrise, UQAC',
-    debut: '2028-01-01',
-    fin: '2029-09-01', // bord de la frise, pas la fin de la maîtrise
-    dates: 'Projet, à partir de janvier 2028',
+    titre: 'Poursuite d’études',
+    debut: '2027-09-01',
+    fin: '2029-09-01', // bord de la frise, pas la fin des études
+    dates: 'Projet, à partir de septembre 2027',
     style: 'projet',
     detail: {
       titre: 'Et après',
       texte:
-        'Mon projet : intégrer la maîtrise en informatique de l’UQAC, à Chicoutimi, puis travailler dans le développement logiciel.',
+        'Mon projet : une poursuite d’études en développement informatique, puis travailler dans le développement logiciel.',
     },
   },
 ];

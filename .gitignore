@@ -6,3 +6,7 @@ dist/
 .DS_Store
 .lighthouseci/
 rapports-lighthouse/
+
+# Notes de travail, gardées en local
+CLAUDE.md
+docs/
