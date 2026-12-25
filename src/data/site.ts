@@ -2,7 +2,7 @@
 export const site = {
   nom: 'Elora Fouilleul',
   statut: 'Développeuse en alternance',
-  accroche: 'Je développe des applications en C#/.NET et en React.',
+  accroche: 'Développeuse d’applications et de logiciels, en alternance.',
   description:
     'Portfolio d’Elora Fouilleul, étudiante en BUT Informatique à Illkirch et développeuse en alternance chez Siemens, à Haguenau.',
   mail: 'elora.fouilleul@etu.unistra.fr',
