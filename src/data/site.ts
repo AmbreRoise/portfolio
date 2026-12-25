@@ -23,9 +23,6 @@ export const pages = [
   { titre: 'Contact', chemin: 'contact/', tour: 0.81 },
 ] as const;
 
-/** Commits par semaine sur Audit Royal, automne 2025. */
-export const rythme = [1, 11, 1, 1, 1, 8, 3, 11, 9, 2, 33];
-
 /** Accueil : ce que chaque expérience apporte à l'objectif professionnel. */
 export const objectif = {
   titre: 'Mon cap',
