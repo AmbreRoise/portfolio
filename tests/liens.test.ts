@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { lien } from '../src/lib/liens';
+import { externe, lien } from '../src/lib/liens';
 
 describe('lien', () => {
   afterEach(() => vi.unstubAllEnvs());
@@ -8,5 +8,12 @@ describe('lien', () => {
     vi.stubEnv('BASE_URL', base);
     expect(lien()).toBe('/portfolio/');
     expect(lien('projets/')).toBe('/portfolio/projets/');
+  });
+});
+
+describe('externe', () => {
+  it('ouvre un nouvel onglet sans donner accès à la page d’origine', () => {
+    expect(externe.target).toBe('_blank');
+    expect(externe.rel).toContain('noopener');
   });
 });
