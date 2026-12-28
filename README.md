@@ -40,7 +40,7 @@ tests/            tests unitaires (Vitest)
 
 ## Publier
 
-Le travail se fait sur `develop`. Fusionner `develop` dans `main` met le site en ligne.
+Une branche par ticket, créée depuis `main`, puis une pull request vers `main`. La fusionner met le site en ligne.
 
 À chaque envoi, sur toutes les branches, `.github/workflows/pipeline.yml` lance ces contrôles :
 
@@ -54,11 +54,14 @@ Le travail se fait sur `develop`. Fusionner `develop` dans `main` met le site en
 Sur `main`, le site est publié seulement si tous réussissent. Une nouvelle page s'ajoute à la liste de `lighthouserc.mobile.cjs`.
 
 ```bash
-git push origin develop:main   # contrôles, puis mise en ligne
+git fetch origin
+git switch -c 14-nom-du-ticket origin/main   # numéro et nom du ticket
+# modifications et commits
+git push -u origin HEAD                      # contrôles, puis pull request vers main
 ```
 
 L'audit bloque à partir du niveau « high ». Il peut donc échouer sans changement de code, quand une nouvelle faille est annoncée : lancer `npm audit` pour la voir, puis `npm audit fix` (sans `--force`).
 
-Chaque lundi, Dependabot propose les mises à jour des dépendances sous forme de pull requests vers `develop` (`.github/dependabot.yml`). Si la pipeline est verte, on peut fusionner. Il démarre quand ce fichier est sur `main`.
+Chaque lundi, Dependabot propose les mises à jour des dépendances sous forme de pull requests vers `main` (`.github/dependabot.yml`), chacune sur sa propre branche. Si la pipeline est verte, on peut fusionner : cela met le site en ligne. La configuration prise en compte est celle présente sur `main`.
 
 À activer une fois : dépôt GitHub, *Settings*, *Pages*, *Source : GitHub Actions*. Adresse prévue : https://ambreroise.github.io/portfolio/
