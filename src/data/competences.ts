@@ -9,13 +9,14 @@ export interface Colonne {
 }
 
 export const technos = [
-  'C#', 'ASP.NET', 'Blazor', 'Unity', 'JSON', 'React',
-  'TypeScript', 'API', 'SQLite', 'Java', 'C', 'Assembleur MIPS',
+  'C#', 'ASP.NET', 'Blazor', 'WPF', 'Unity', 'JSON', 'React',
+  'TypeScript', 'API', 'SQL Server', 'SQLite', 'Java', 'C', 'Assembleur MIPS',
 ];
 
 const gh = 'https://github.com/AmbreRoise/';
 
 export const colonnes: Colonne[] = [
+  { titre: 'Alternance', resume: 'La maintenance d’applications .NET, chez Siemens.', chemin: 'parcours/', technos: { 'C#': 2, 'ASP.NET': 2, WPF: 2, API: 2, 'SQL Server': 2 } },
   { titre: 'Stage Siemens', resume: 'Une application en C#/.NET, en entreprise.', chemin: 'parcours/', technos: { 'C#': 2, 'ASP.NET': 2, Blazor: 2 } },
   { titre: 'Audit Royal', resume: 'Un jeu sérieux sous Unity, à quatre.', chemin: 'projets/audit-royal/', technos: { 'C#': 2, Unity: 2, JSON: 1 } },
   { titre: 'PitWall', resume: 'Un tableau de bord de Formule 1, en solo.', chemin: 'projets/pitwall/', technos: { React: 2, TypeScript: 2, API: 2 } },
