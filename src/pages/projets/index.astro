@@ -4,7 +4,7 @@ import { Picture } from 'astro:assets';
 import { formats } from '../../lib/images';
 import Base from '../../layouts/Base.astro';
 import { autres } from '../../data/competences';
-import { lien } from '../../lib/liens';
+import { externe, lien } from '../../lib/liens';
 
 const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
 ---
@@ -23,7 +23,7 @@ const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b
       </ul>
       <p class="discret autres">
         <b>Aussi sur GitHub</b><br />
-        {autres.map((a, i) => <>{i > 0 && ', '}<a href={a.depot}>{a.titre}</a></>)}
+        {autres.map((a, i) => <>{i > 0 && ', '}<a href={a.depot} {...externe}>{a.titre}</a></>)}
       </p>
     </div>
     <div>

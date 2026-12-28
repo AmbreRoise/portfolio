@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { colonnes, technos } from '../data/competences';
-import { lien } from '../lib/liens';
+import { externe, lien } from '../lib/liens';
 ---
 <Base titre="Compétences" onglet="competences/" description="Les technologies pratiquées par Elora Fouilleul, projet par projet : C#, ASP.NET, Blazor, React, TypeScript, Java, C.">
   <h1>Compétences</h1>
@@ -37,7 +37,7 @@ import { lien } from '../lib/liens';
         <p data-fiche={i} hidden={i > 0}>
           <strong><span class="court">{i + 1}. </span>{c.titre}</strong> {c.resume}{' '}
           {c.chemin && <a class="lien" href={lien(c.chemin)}>En savoir plus<span class="cache"> sur {c.titre}</span></a>}
-          {c.depot && <a class="lien" href={c.depot}>Voir le code<span class="cache"> de {c.titre}</span></a>}
+          {c.depot && <a class="lien" href={c.depot} {...externe}>Voir le code<span class="cache"> de {c.titre}</span></a>}
         </p>
       ))}
     </div>

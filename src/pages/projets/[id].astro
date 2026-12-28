@@ -4,7 +4,7 @@ import { Picture } from 'astro:assets';
 import { formats } from '../../lib/images';
 import Base from '../../layouts/Base.astro';
 import ACompleter from '../../components/ACompleter.astro';
-import { lien } from '../../lib/liens';
+import { externe, lien } from '../../lib/liens';
 
 export async function getStaticPaths() {
   const projets = await getCollection('projets', ({ data }) => !data.provisoire);
@@ -21,8 +21,8 @@ const { Content } = await render(projet);
     <div>
       <p>{data.resume}</p>
       <p class="liens">
-        {data.site && <a class="bouton" href={data.site}>Ouvrir le site</a>}
-        {data.depot && <a class:list={data.site ? 'lien' : 'bouton'} href={data.depot}>Voir le code</a>}
+        {data.site && <a class="bouton" href={data.site} {...externe}>Ouvrir le site</a>}
+        {data.depot && <a class:list={data.site ? 'lien' : 'bouton'} href={data.depot} {...externe}>Voir le code</a>}
       </p>
     </div>
   </div>

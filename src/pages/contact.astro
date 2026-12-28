@@ -2,15 +2,15 @@
 import Base from '../layouts/Base.astro';
 import ACompleter from '../components/ACompleter.astro';
 import { site } from '../data/site';
-import { lien } from '../lib/liens';
+import { externe, lien } from '../lib/liens';
 ---
 <Base titre="Contact" onglet="contact/" description="Contacter Elora Fouilleul, développeuse en alternance : adresse e-mail et profil GitHub.">
   <div class="page">
     <h1>Écrivez-moi</h1>
     <a class="mail" href={`mailto:${site.mail}`}>{site.mail}</a>
     <div class="liens">
-      <a class="bouton" href={site.github}>GitHub</a>
-      {site.linkedin ? <a class="bouton" href={site.linkedin}>LinkedIn</a> : <ACompleter>À compléter : LinkedIn</ACompleter>}
+      <a class="bouton" href={site.github} {...externe}>GitHub</a>
+      {site.linkedin ? <a class="bouton" href={site.linkedin} {...externe}>LinkedIn</a> : <ACompleter>À compléter : LinkedIn</ACompleter>}
       {site.cv ? <a class="bouton" href={lien(site.cv)}>Mon CV</a> : <ACompleter>À compléter : CV en PDF</ACompleter>}
     </div>
   </div>
