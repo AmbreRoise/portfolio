@@ -30,7 +30,7 @@ npm run preview  # affiche le site construit
 
 ```
 src/pages/        une page par onglet
-src/components/   circuit, colonne, frise, semaine, rythme
+src/components/   circuit, colonne, frise, semaine
 src/content/      projets, en Markdown
 src/data/         le reste du contenu
 src/lib/          tracé du circuit, liens internes

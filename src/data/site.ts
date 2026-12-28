@@ -2,7 +2,7 @@
 export const site = {
   nom: 'Elora Fouilleul',
   statut: 'Développeuse en alternance',
-  accroche: 'Je développe des applications en C#/.NET et en React.',
+  accroche: 'Développeuse d’applications et de logiciels, en alternance.',
   description:
     'Portfolio d’Elora Fouilleul, étudiante en BUT Informatique à Illkirch et développeuse en alternance chez Siemens, à Haguenau.',
   mail: 'elora.fouilleul@etu.unistra.fr',
@@ -23,9 +23,6 @@ export const pages = [
   { titre: 'Contact', chemin: 'contact/', tour: 0.81 },
 ] as const;
 
-/** Commits par semaine sur Audit Royal, automne 2025. */
-export const rythme = [1, 11, 1, 1, 1, 8, 3, 11, 9, 2, 33];
-
 /** Accueil : ce que chaque expérience apporte à l'objectif professionnel. */
 export const objectif = {
   titre: 'Mon cap',
@@ -39,16 +36,16 @@ export const objectif = {
       chemin: 'parcours/',
     },
     {
-      titre: 'En équipe',
-      texte: 'Avec Audit Royal, j’ai construit une application à quatre, sur un même code.',
-      lien: 'Voir Audit Royal',
-      chemin: 'projets/audit-royal/',
+      titre: 'En projet',
+      texte: 'À quatre sur Audit Royal, seule sur PitWall : deux façons de construire une application.',
+      lien: 'Voir mes projets',
+      chemin: 'projets/',
     },
     {
-      titre: 'En autonomie',
-      texte: 'Avec PitWall, je mène seule une application web, de l’idée à la mise en ligne.',
-      lien: 'Voir PitWall',
-      chemin: 'projets/pitwall/',
+      titre: 'Hors du code',
+      texte: 'La poésie m’aide à structurer mes idées. La Formule 1 me montre les logiciels derrière la performance.',
+      lien: 'Voir ce qui m’anime',
+      chemin: 'hors-du-code/',
     },
   ],
 };
