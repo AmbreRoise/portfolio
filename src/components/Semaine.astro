@@ -1,8 +1,9 @@
 ---
-// Pas encore affiché : prévu pour l'alternance, dans la page Parcours.
+// Rythme de l'alternance, affiché dans la page Parcours.
 const jours = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven'];
 ---
 <div class="semaine">
+  <h3>Rythme d’alternance</h3>
   <p class="cache">Du lundi au mercredi chez Siemens, à Haguenau. Le jeudi et le vendredi à l’IUT, à Illkirch.</p>
   <div class="jours" aria-hidden="true">
     {jours.map((j, i) => <span class:list={['jour', i > 2 && 'iut']}>{j}</span>)}
@@ -12,6 +13,8 @@ const jours = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven'];
 </div>
 
 <style>
+  .semaine { margin-top: 18px; }
+  h3 { margin-bottom: 10px; font-weight: 700; font-size: 1.44rem; line-height: 1.1; }
   .jours { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
   .jour { height: 52px; display: grid; place-items: center; background: var(--rouge); color: #fff; font: 700 1.44rem var(--titre); }
   .iut { background: var(--encre); }

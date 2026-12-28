@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { colonnes, technos } from '../data/competences';
 import { externe, lien } from '../lib/liens';
 ---
-<Base titre="Compétences" onglet="competences/" description="Les technologies pratiquées par Elora Fouilleul, projet par projet : C#, ASP.NET, Blazor, React, TypeScript, Java, C.">
+<Base titre="Compétences" onglet="competences/" description="Les technologies pratiquées par Elora Fouilleul, projet par projet : C#, ASP.NET, Blazor, WPF, SQL Server, React, TypeScript, Java, C.">
   <h1>Compétences</h1>
   <table>
     <caption class="cache">Technologies utilisées dans chaque projet</caption>
@@ -84,13 +84,14 @@ import { externe, lien } from '../lib/liens';
   .pied { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 40px; margin-top: 22px; }
   .fiches { min-height: 3em; flex: 1 1 420px; }
   .fiches strong { font: 700 1.625rem/1 var(--titre); margin-right: 8px; }
+  .fiches .lien { white-space: nowrap; }
   .legende { font-size: 1rem; }
   .legende .point { width: 16px; height: 16px; border-width: 4px; margin: -3px 6px 0 16px; }
   .court { display: none; }
   @keyframes pose { from { transform: scale(0); } }
   @media (max-width: 1200px) { thead td { width: 130px; } th { font-size: 1.3rem; } button { font-size: 1rem; } }
   /* Peu de place : les projets deviennent des numéros, légendés sous la grille */
-  @media (max-width: 960px) {
+  @media (max-width: 1080px) {
     thead td { width: 98px; }
     tbody th { font-size: 1.19rem; line-height: 1; }
     .court { display: inline; }
@@ -99,5 +100,9 @@ import { externe, lien } from '../lib/liens';
     .point { width: 20px; height: 20px; border-width: 4px; }
     .fiches { min-height: 6em; }
     .legende .point:first-child { margin-left: 0; }
+  }
+  @media (max-width: 360px) {
+    thead td { width: 86px; }
+    td .point { width: 17px; height: 17px; }
   }
 </style>
